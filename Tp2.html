@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conference Ticket Generator</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  width: 350px;
+  background: #2a2a40;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h1 {
+  text-align: center;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+input {
+  background: #444;
+  color: white;
+}
+
+button {
+  background: #ff7a18;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff9a3c;
+}
+
+.ticket {
+  display: none;
+  text-align: center;
+}
+
+.ticket img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+.ticket-box {
+  margin-top: 15px;
+  padding: 15px;
+  background: #111;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="form-container">
+    <h1>🎟️ Générer Ticket</h1>
+
+    <input type="text" id="name" placeholder="Nom complet">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="github" placeholder="GitHub username">
+    <input type="file" id="avatar" accept="image/*">
+
+    <button id="generateBtn">Générer Ticket</button>
+  </div>
+
+  <div id="ticket" class="ticket">
+    <h1>🎉 Ton Ticket</h1>
+
+    <div class="ticket-box">
+      <img id="ticket-avatar">
+      <h2 id="ticket-name"></h2>
+      <p id="ticket-email"></p>
+      <p id="ticket-github"></p>
+      <p id="ticket-number"></p>
+    </div>
+
+    <button onclick="location.reload()">Recommencer</button>
+  </div>
+
+</div>
+
+<script>
+// Sélection
+const btn = document.getElementById("generateBtn");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const githubInput = document.getElementById("github");
+const avatarInput = document.getElementById("avatar");
+
+const formContainer = document.getElementById("form-container");
+const ticket = document.getElementById("ticket");
+
+const ticketName = document.getElementById("ticket-name");
+const ticketEmail = document.getElementById("ticket-email");
+const ticketGithub = document.getElementById("ticket-github");
+const ticketAvatar = document.getElementById("ticket-avatar");
+const ticketNumber = document.getElementById("ticket-number");
+
+// Validation email
+function isValidEmail(email) {
+  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+}
+
+// Générer numéro
+function generateTicketNumber() {
+  return "Ticket #" + Math.floor(10000 + Math.random() * 90000);
+}
+
+// Click bouton
+btn.addEventListener("click", () => {
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const github = githubInput.value.trim();
+  const avatarFile = avatarInput.files[0];
+
+  if (!name || !email || !github) {
+    alert("⚠️ Remplis tous les champs !");
+    return;
+  }
+
+  if (!isValidEmail(email)) {
+    alert("⚠️ Email invalide !");
+    return;
+  }
+
+  if (!avatarFile) {
+    alert("⚠️ Ajoute une image !");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    ticketName.textContent = name;
+    ticketEmail.textContent = email;
+    ticketGithub.textContent = "GitHub: " + github;
+    ticketAvatar.src = e.target.result;
+    ticketNumber.textContent = generateTicketNumber();
+
+    formContainer.style.display = "none";
+    ticket.style.display = "block";
+  };
+
+  reader.readAsDataURL(avatarFile);
+});
+</script>
+
+</body>
+</html>
+
